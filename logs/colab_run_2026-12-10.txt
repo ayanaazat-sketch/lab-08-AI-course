@@ -1,0 +1,33 @@
+Run in Google Colab on 10 December 2026 by Ayana Azatova, from a fresh clone of this repository.
+
+Commands:
+!git clone https://github.com/ayanaazat-sketch/lab-08-AI-course.git
+%cd lab-08-AI-course
+!python --version
+!pip install -q -r requirements.txt
+!python -m pytest -q
+!python -m shoplearn train --fee 200 --days 1000 --seed 0 --out shop.ckpt.json
+!python -m shoplearn train --fee 200 --days 2000 --seed 0 --resume shop.ckpt.json --out shop.ckpt.json
+!python -m shoplearn evaluate shop.ckpt.json
+!python -m shoplearn train --fee 200 --days 3000 --seed 0 --out once.ckpt.json
+!python -m shoplearn evaluate once.ckpt.json
+!python -m shoplearn evaluate nope.json
+
+Output (copied unchanged):
+Cloning into 'lab-08-AI-course'...
+remote: Enumerating objects: 35, done.
+remote: Counting objects: 100% (35/35), done.
+remote: Compressing objects: 100% (32/32), done.
+remote: Total 35 (delta 7), reused 2 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (35/35), 35.21 KiB | 879.00 KiB/s, done.
+Resolving deltas: 100% (7/7), done.
+/content/lab-08-AI-course
+Python 3.13.18
+..........................................                               [100%]
+42 passed in 2.45s
+trained 1000 days (1000 in total), saved shop.ckpt.json
+trained 2000 days (3000 in total), saved shop.ckpt.json
+{"days_trained": 3000, "fee": 200, "seed": 0, "score": 5432.083278649932, "optimum": 6065.478214693592, "regret": 633.39493604366, "policy": [5, 6, 0, 0, 3, 0, 0, 0, 0, 0, 0], "q_sha256": "4f2ac755e264f344c307850fb76e1e3117f0dba68d107bd7dea6d772be812180"}
+trained 3000 days (3000 in total), saved once.ckpt.json
+{"days_trained": 3000, "fee": 200, "seed": 0, "score": 5432.083278649932, "optimum": 6065.478214693592, "regret": 633.39493604366, "policy": [5, 6, 0, 0, 3, 0, 0, 0, 0, 0, 0], "q_sha256": "4f2ac755e264f344c307850fb76e1e3117f0dba68d107bd7dea6d772be812180"}
+error: checkpoint not found: nope.json
