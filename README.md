@@ -49,13 +49,16 @@ Score the greedy policy of the saved table:
 python -m shoplearn evaluate shop.ckpt.json
 ```
 
-This prints one JSON object. On my machine (`numpy==2.2.6`) the two sessions above printed
+This prints one JSON object. With `numpy==2.2.6` the two sessions above printed
 
 ```json
 {"days_trained": 3000, "fee": 200, "seed": 0, "score": 5432.083278649932, "optimum": 6065.478214693591, "regret": 633.3949360436591, "policy": [5, 6, 0, 0, 3, 0, 0, 0, 0, 0, 0], "q_sha256": "4f2ac755e264f344c307850fb76e1e3117f0dba68d107bd7dea6d772be812180"}
 ```
 
 and `train --fee 200 --days 3000 --seed 0` in a single session printed the same `q_sha256`.
+The table and its `q_sha256` are the same on every machine. `optimum` and `regret` can differ in
+the last one or two digits between machines (they come from a linear solve, whose rounding depends
+on the numpy build): in Google Colab I got `optimum` 6065.478214693592 and `regret` 633.39493604366.
 
 Compare the three routes of Lab 07 (order-up-to sweep, value iteration, Q-learning) over seeds
 0 … K−1:
