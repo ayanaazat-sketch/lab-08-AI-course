@@ -47,11 +47,16 @@ The program is deterministic, so a checkpoint could hold only the fee, the seed 
 
 **Not handled:** two `train` commands resuming from the same file at the same time. Both would read the same state and the last one to finish would overwrite the other's work without warning. Handling it would take a lock file next to the checkpoint (created exclusively at start, removed at the end), or a "generation" counter in the file and a refusal to write when the file on disk has changed since it was read.
 
+
 ## 4. AI-use declaration
 
 I used one AI tool for this lab: **Aside**, an AI browser agent based on Anthropic's Claude. I did not use other models or assistants.
 
-- **What it produced:** the code in `shoplearn/training.py`, `shoplearn/checkpoint.py`, `shoplearn/cli.py`, `shoplearn/__main__.py`, all tests in `tests/`, the CI workflow `.github/workflows/tests.yml`, `requirements.txt`, the additions to `.gitignore`, `README.md` and this `DESIGN.md`. It copied my three Lab 07 functions from my Lab 07 notebook into `shoplearn/learners.py` and added docstrings.
-- **What else it did:** it ran the program and the tests while writing them (the timing in section 1 and the first numbers in `README.md` come from those runs of this program).
-- **What is mine:** the three functions in `shoplearn/learners.py` are my Lab 07 functions (unchanged except for docstrings). `lab08_core.py` is the supplied file, unchanged.
-- **What I did:** I guided and supervised the AI agent while it was working, reviewed its output, and checked the implementation and results during development. I created the repository from the template, uploaded the files in separate commits, and checked that the GitHub Actions run (Python 3.12) passes the tests and the train, resume, evaluate commands. I also cloned the repository in Google Colab and independently ran the tests and commands to verify the results. The output is saved unchanged in `logs/colab_run_2026-12-10.txt` (42 passed; training 1000 + 2000 days gave the same `q_sha256` as 3000 days at once; a missing file gave a one-line error). I read the code and can explain how the checkpoint and resume work.
+I used Aside as an assistant during development. I directed the work, made decisions about the implementation, reviewed the generated code and documentation, and checked the results. I remained responsible for the project and made sure I understood how the implementation works.
+
+- **How I used AI:** Aside helped me write and organize the program, tests and documentation. It generated the code in `shoplearn/training.py`, `shoplearn/checkpoint.py`, `shoplearn/cli.py`, `shoplearn/__main__.py`, the tests in `tests/`, the CI workflow `.github/workflows/tests.yml`, `requirements.txt`, additions to `.gitignore`, `README.md` and this `DESIGN.md`. It also copied my three Lab 07 functions from my Lab 07 notebook into `shoplearn/learners.py` and added docstrings.
+- **Testing assistance:** Aside ran the program and tests during development. The timing in section 1 and the first numbers in `README.md` come from those program runs.
+- **My own work:** The three functions in `shoplearn/learners.py` are my original Lab 07 functions, unchanged except for docstrings. `lab08_core.py` is the supplied file and remains unchanged.
+- **What I did:** I guided and supervised the AI agent throughout development, reviewed its output, checked the implementation and evaluated the results. I created the repository from the template, uploaded the files, checked the GitHub Actions results and independently ran the tests and commands in Google Colab. I also reviewed the code and the checkpoint and resume logic to understand how the program works and to be able to explain my implementation.
+- **Verification results:** The output is saved in `logs/colab_run_2026-12-10.txt` (42 tests passed; training for 1000 + 2000 days produced the same `q_sha256` as training for 3000 days at once; a missing checkpoint file produced a one-line error).
+
