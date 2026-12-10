@@ -59,6 +59,7 @@ and `train --fee 200 --days 3000 --seed 0` in a single session printed the same 
 The table and its `q_sha256` are the same on every machine. `optimum` and `regret` can differ in
 the last one or two digits between machines (they come from a linear solve, whose rounding depends
 on the numpy build): in Google Colab I got `optimum` 6065.478214693592 and `regret` 633.39493604366.
+The full output of that run is in `logs/colab_run_2026-12-10.txt`.
 
 Compare the three routes of Lab 07 (order-up-to sweep, value iteration, Q-learning) over seeds
 0 … K−1:
@@ -118,4 +119,5 @@ shoplearn/checkpoint.py  JSON checkpoint: save (atomic), load (validated)
 shoplearn/cli.py         command line and error handling
 tests/                   pytest tests
 DESIGN.md                design notes and AI-use declaration
+logs/                    output of my run in Google Colab
 ```
